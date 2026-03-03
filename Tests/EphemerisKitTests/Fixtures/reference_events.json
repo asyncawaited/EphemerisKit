@@ -1,0 +1,156 @@
+[
+  {
+    "id": "tokyo-2026-06-21",
+    "source": "https://api.sunrise-sunset.org/",
+    "latitude": 35.6895,
+    "longitude": 139.6917,
+    "localDate": "2026-06-21",
+    "timeZoneID": "Asia/Tokyo",
+    "expectedSunriseUTC": "2026-06-20T19:24:11Z",
+    "expectedSunsetUTC": "2026-06-21T10:01:45Z",
+    "expectedDayType": "normal"
+  },
+  {
+    "id": "newyork-2026-06-21",
+    "source": "https://api.sunrise-sunset.org/",
+    "latitude": 40.7128,
+    "longitude": -74.0060,
+    "localDate": "2026-06-21",
+    "timeZoneID": "America/New_York",
+    "expectedSunriseUTC": "2026-06-21T09:23:27Z",
+    "expectedSunsetUTC": "2026-06-22T00:32:20Z",
+    "expectedDayType": "normal"
+  },
+  {
+    "id": "london-2026-12-21",
+    "source": "https://api.sunrise-sunset.org/",
+    "latitude": 51.5074,
+    "longitude": -0.1278,
+    "localDate": "2026-12-21",
+    "timeZoneID": "Europe/London",
+    "expectedSunriseUTC": "2026-12-21T08:01:35Z",
+    "expectedSunsetUTC": "2026-12-21T15:55:33Z",
+    "expectedDayType": "normal"
+  },
+  {
+    "id": "sydney-2026-06-21",
+    "source": "https://api.sunrise-sunset.org/",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "localDate": "2026-06-21",
+    "timeZoneID": "Australia/Sydney",
+    "expectedSunriseUTC": "2026-06-20T20:58:34Z",
+    "expectedSunsetUTC": "2026-06-21T06:55:13Z",
+    "expectedDayType": "normal"
+  },
+  {
+    "id": "quito-2026-03-20",
+    "source": "https://api.sunrise-sunset.org/",
+    "latitude": -0.1807,
+    "longitude": -78.4678,
+    "localDate": "2026-03-20",
+    "timeZoneID": "America/Guayaquil",
+    "expectedSunriseUTC": "2026-03-20T11:16:51Z",
+    "expectedSunsetUTC": "2026-03-20T23:25:39Z",
+    "expectedDayType": "normal"
+  },
+  {
+    "id": "reykjavik-2026-04-15",
+    "source": "https://api.sunrise-sunset.org/",
+    "latitude": 64.1466,
+    "longitude": -21.9426,
+    "localDate": "2026-04-15",
+    "timeZoneID": "Atlantic/Reykjavik",
+    "expectedSunriseUTC": "2026-04-15T05:52:18Z",
+    "expectedSunsetUTC": "2026-04-15T21:03:16Z",
+    "expectedDayType": "normal"
+  },
+  {
+    "id": "singapore-2026-09-01",
+    "source": "https://api.sunrise-sunset.org/",
+    "latitude": 1.3521,
+    "longitude": 103.8198,
+    "localDate": "2026-09-01",
+    "timeZoneID": "Asia/Singapore",
+    "expectedSunriseUTC": "2026-08-31T22:59:35Z",
+    "expectedSunsetUTC": "2026-09-01T11:10:02Z",
+    "expectedDayType": "normal"
+  },
+  {
+    "id": "capetown-2026-01-15",
+    "source": "https://api.sunrise-sunset.org/",
+    "latitude": -33.9249,
+    "longitude": 18.4241,
+    "localDate": "2026-01-15",
+    "timeZoneID": "Africa/Johannesburg",
+    "expectedSunriseUTC": "2026-01-15T03:49:40Z",
+    "expectedSunsetUTC": "2026-01-15T18:01:42Z",
+    "expectedDayType": "normal"
+  },
+  {
+    "id": "anchorage-2026-11-01",
+    "source": "https://api.sunrise-sunset.org/",
+    "latitude": 61.2181,
+    "longitude": -149.9003,
+    "localDate": "2026-11-01",
+    "timeZoneID": "America/Anchorage",
+    "expectedSunriseUTC": "2026-11-01T17:26:13Z",
+    "expectedSunsetUTC": "2026-11-02T02:00:06Z",
+    "expectedDayType": "normal"
+  },
+  {
+    "id": "delhi-2026-07-01",
+    "source": "https://api.sunrise-sunset.org/",
+    "latitude": 28.6139,
+    "longitude": 77.2090,
+    "localDate": "2026-07-01",
+    "timeZoneID": "Asia/Kolkata",
+    "expectedSunriseUTC": "2026-06-30T23:55:37Z",
+    "expectedSunsetUTC": "2026-07-01T13:54:26Z",
+    "expectedDayType": "normal"
+  },
+  {
+    "id": "longyearbyen-polar-day",
+    "source": "https://www.timeanddate.com/sun/norway/longyearbyen?month=6&year=2026",
+    "latitude": 78.2232,
+    "longitude": 15.6469,
+    "localDate": "2026-06-21",
+    "timeZoneID": "Arctic/Longyearbyen",
+    "expectedSunriseUTC": null,
+    "expectedSunsetUTC": null,
+    "expectedDayType": "polarDay"
+  },
+  {
+    "id": "mcmurdo-polar-night",
+    "source": "https://www.timeanddate.com/sun/antarctica/mcmurdo?month=6&year=2026",
+    "latitude": -77.8419,
+    "longitude": 166.6863,
+    "localDate": "2026-06-21",
+    "timeZoneID": "Antarctica/McMurdo",
+    "expectedSunriseUTC": null,
+    "expectedSunsetUTC": null,
+    "expectedDayType": "polarNight"
+  },
+  {
+    "id": "southpole-rise-only",
+    "source": "https://www.timeanddate.com/sun/antarctica/south-pole?month=9&year=2026",
+    "latitude": -90.0,
+    "longitude": 0.0,
+    "localDate": "2026-09-21",
+    "timeZoneID": "Antarctica/McMurdo",
+    "expectedSunriseUTC": "2026-09-20T20:53:00Z",
+    "expectedSunsetUTC": null,
+    "expectedDayType": "riseOnly"
+  },
+  {
+    "id": "southpole-set-only",
+    "source": "https://www.timeanddate.com/sun/antarctica/south-pole?month=3&year=2026",
+    "latitude": -90.0,
+    "longitude": 0.0,
+    "localDate": "2026-03-23",
+    "timeZoneID": "Antarctica/McMurdo",
+    "expectedSunriseUTC": null,
+    "expectedSunsetUTC": "2026-03-22T17:15:00Z",
+    "expectedDayType": "setOnly"
+  }
+]
