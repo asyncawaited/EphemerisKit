@@ -78,6 +78,27 @@ final class SolarSystemReferenceTests: XCTestCase {
         XCTAssertNil(GeoCoordinate(validatedLatitude: 100, longitude: 20))
     }
 
+    func testObserverAltitudeChangesSunrise() {
+        let tz = TimeZone(identifier: "Asia/Tokyo")!
+        let localDate = ISO8601DateFormatter().date(from: "2026-06-21T00:00:00Z")!
+        let seaLevel = GeoCoordinate(latitude: 35.6895, longitude: 139.6917, altitudeMeters: 0)
+        let high = GeoCoordinate(latitude: 35.6895, longitude: 139.6917, altitudeMeters: 3000)
+
+        let seaEvents = calculator.events(onLocalDayOf: localDate, coordinate: seaLevel, in: tz)
+        let highEvents = calculator.events(onLocalDayOf: localDate, coordinate: high, in: tz)
+
+        XCTAssertEqual(seaEvents.dayType, .normal)
+        XCTAssertEqual(highEvents.dayType, .normal)
+        XCTAssertNotNil(seaEvents.rise)
+        XCTAssertNotNil(highEvents.rise)
+        XCTAssertNotNil(seaEvents.set)
+        XCTAssertNotNil(highEvents.set)
+
+        // Higher altitude should see sunrise earlier and sunset later.
+        XCTAssertLessThan(highEvents.rise!, seaEvents.rise!)
+        XCTAssertGreaterThan(highEvents.set!, seaEvents.set!)
+    }
+
     private func toleranceSeconds(for dayType: DayType) -> TimeInterval {
         switch dayType {
         case .normal: return 8 * 60

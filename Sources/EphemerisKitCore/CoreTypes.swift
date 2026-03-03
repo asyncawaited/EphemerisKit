@@ -4,19 +4,23 @@ import Foundation
 public struct GeoCoordinate: Sendable, Hashable {
     public let latitude: Double
     public let longitude: Double
+    public let altitudeMeters: Double
 
-    public init(latitude: Double, longitude: Double) {
+    public init(latitude: Double, longitude: Double, altitudeMeters: Double = 0) {
         precondition((-90.0...90.0).contains(latitude), "Latitude must be in [-90, 90].")
         precondition((-180.0...180.0).contains(longitude), "Longitude must be in [-180, 180].")
+        precondition(altitudeMeters.isFinite, "Altitude must be finite.")
         self.latitude = latitude
         self.longitude = longitude
+        self.altitudeMeters = altitudeMeters
     }
 
-    public init?(validatedLatitude latitude: Double, longitude: Double) {
-        guard latitude.isFinite, longitude.isFinite else { return nil }
+    public init?(validatedLatitude latitude: Double, longitude: Double, altitudeMeters: Double = 0) {
+        guard latitude.isFinite, longitude.isFinite, altitudeMeters.isFinite else { return nil }
         guard (-90.0...90.0).contains(latitude), (-180.0...180.0).contains(longitude) else { return nil }
         self.latitude = latitude
         self.longitude = longitude
+        self.altitudeMeters = altitudeMeters
     }
 }
 
@@ -95,17 +99,24 @@ public enum RiseSetDefinition: Sendable, Hashable {
     case officialSunriseSunset
     case geometricHorizon
     case customZenith(zenithDegrees: Double)
+    case customAltitudeThreshold(altitudeDegrees: Double)
 
     public var zenithDegrees: Double {
         switch self {
         case .officialSunriseSunset: return 90.8333
         case .geometricHorizon: return 90.0
         case let .customZenith(zenithDegrees): return zenithDegrees
+        case let .customAltitudeThreshold(altitudeDegrees): return 90.0 - altitudeDegrees
         }
     }
 
     public var altitudeThresholdDegrees: Double {
-        90.0 - zenithDegrees
+        switch self {
+        case let .customAltitudeThreshold(altitudeDegrees):
+            return altitudeDegrees
+        default:
+            return 90.0 - zenithDegrees
+        }
     }
 }
 

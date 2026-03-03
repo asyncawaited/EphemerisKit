@@ -22,6 +22,8 @@ public enum AngleUtil {
 @inline(__always) public func clamp(_ value: Double, min lo: Double, max hi: Double) -> Double { Swift.max(lo, Swift.min(hi, value)) }
 
 public enum TimeUtil {
+    public static let earthRadiusMeters = 6_378_140.0
+
     public static func julianDay(for date: Date) -> Double {
         date.timeIntervalSince1970 / 86400.0 + 2440587.5
     }
@@ -30,6 +32,14 @@ public enum TimeUtil {
         let total = date.timeIntervalSince1970
         let day = floor(total / 86400.0)
         return total - day * 86400.0
+    }
+
+    /// Geometric dip of the apparent horizon caused by observer altitude.
+    /// Returns degrees in [0, +inf), typically very small.
+    public static func horizonDipDegrees(forAltitudeMeters altitudeMeters: Double) -> Double {
+        let h = max(0, altitudeMeters)
+        let ratio = clamp(earthRadiusMeters / (earthRadiusMeters + h), min: -1, max: 1)
+        return rad2deg(acos(ratio))
     }
 }
 

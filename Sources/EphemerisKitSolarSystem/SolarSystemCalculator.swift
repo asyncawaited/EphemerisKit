@@ -154,11 +154,13 @@ public struct SolarCalculator: Sendable {
             return .polarNight(transit: nil)
         }
 
+        let dip = TimeUtil.horizonDipDegrees(forAltitudeMeters: coordinate.altitudeMeters)
+        let threshold = configuration.eventDefinition.altitudeThresholdDegrees - dip
         return EventSolver.solve(
             startOfDay: startOfDay,
             nextDay: nextDay,
             config: .init(
-                threshold: configuration.eventDefinition.altitudeThresholdDegrees,
+                threshold: threshold,
                 epsilon: configuration.horizonEpsilonDegrees,
                 coarseStepSeconds: configuration.coarseStepSeconds,
                 rootToleranceSeconds: configuration.rootToleranceSeconds

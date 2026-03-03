@@ -49,4 +49,20 @@ final class DeepSkyTests: XCTestCase {
         XCTAssertTrue((-180.0...180.0).contains(p.hourAngle))
         XCTAssertTrue((0.0...360.0).contains(p.localSiderealTime))
     }
+
+    func testInputReferenceFrameAffectsPosition() {
+        let date = ISO8601DateFormatter().date(from: "2050-06-21T12:00:00Z")!
+        let nyc = GeoCoordinate(latitude: 40.7128, longitude: -74.0060)
+        let j2000Star = EquatorialCoordinate(rightAscensionHours: 10.0, declinationDegrees: 20.0)
+
+        let j2000Calc = DeepSkyCalculator(configuration: .init(inputReferenceFrame: .j2000))
+        let ofDateCalc = DeepSkyCalculator(configuration: .init(inputReferenceFrame: .ofDate))
+
+        let pJ2000 = j2000Calc.position(at: date, coordinate: nyc, equatorial: j2000Star)
+        let pOfDate = ofDateCalc.position(at: date, coordinate: nyc, equatorial: j2000Star)
+
+        let deltaAlt = abs(pJ2000.horizontal.altitude - pOfDate.horizontal.altitude)
+        let deltaAz = abs(pJ2000.horizontal.azimuth - pOfDate.horizontal.azimuth)
+        XCTAssertGreaterThan(deltaAlt + deltaAz, 0.01)
+    }
 }
